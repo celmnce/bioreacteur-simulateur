@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "site": "BigPharma - Bâtiment B - Upstream",
+  "updated_at": "2026-11-30T14:00:00Z",
+  "data_policy": {
+    "stale_after_seconds": 1800,
+    "thingspeak_base_url": "https://api.thingspeak.com"
+  },
+  "bioreactors": [
+    {
+      "id": "BR-201",
+      "name": "Bioréacteur 201 (200 L)",
+      "channel_id": 3603558,
+      "batch": {
+        "number": "LOT-2026-1142",
+        "product": "mAb-X (CHO, fed-batch)",
+        "phase": "Production",
+        "culture_day": 6
+      },
+      "parameters": [
+        {
+          "key": "temperature", "label": "Température", "unit": "°C", "field": 1,
+          "setpoint": 36.8, "alarm_low": 36.0, "warn_low": 36.5, "warn_high": 37.2, "alarm_high": 37.5,
+          "sim": { "noise": 0.03, "reversion": 0.3, "decimals": 2, "physical_min": 4, "physical_max": 45 }
+        },
+        {
+          "key": "ph", "label": "pH", "unit": "", "field": 2,
+          "setpoint": 7.0, "alarm_low": 6.8, "warn_low": 6.9, "warn_high": 7.15, "alarm_high": 7.25,
+          "sim": { "noise": 0.006, "reversion": 0.3, "decimals": 3, "physical_min": 0, "physical_max": 14 }
+        },
+        {
+          "key": "dissolved_oxygen", "label": "Oxygène dissous", "unit": "%", "field": 3,
+          "setpoint": 40, "alarm_low": 20, "warn_low": 30, "warn_high": 60, "alarm_high": 80,
+          "sim": {
+            "noise": 0.8, "reversion": 0.3, "decimals": 1, "physical_min": 0, "physical_max": 100,
+            "excursion": { "delta": -25, "duration_min": 20, "period_min": 180, "offset_min": 30 }
+          }
+        },
+        {
+          "key": "pressure", "label": "Pression tête de cuve", "unit": "bar", "field": 4,
+          "setpoint": 0.3, "alarm_low": 0.05, "warn_low": 0.1, "warn_high": 0.45, "alarm_high": 0.5,
+          "sim": { "noise": 0.005, "reversion": 0.3, "decimals": 3, "physical_min": 0, "physical_max": 2 }
+        },
+        {
+          "key": "agitation", "label": "Agitation", "unit": "rpm", "field": 5,
+          "setpoint": 120, "alarm_low": 80, "warn_low": 100, "warn_high": 140, "alarm_high": 160,
+          "sim": { "noise": 1.0, "reversion": 0.3, "decimals": 0, "physical_min": 0, "physical_max": 400 }
+        }
+      ]
+    },
+    {
+      "id": "BR-202",
+      "name": "Bioréacteur 202 (200 L)",
+      "channel_id": 3603557,
+      "batch": {
+        "number": "LOT-2026-1147",
+        "product": "mAb-X (CHO, fed-batch)",
+        "phase": "Croissance",
+        "culture_day": 2
+      },
+      "parameters": [
+        {
+          "key": "temperature", "label": "Température", "unit": "°C", "field": 1,
+          "setpoint": 36.8, "alarm_low": 36.0, "warn_low": 36.5, "warn_high": 37.2, "alarm_high": 37.5,
+          "sim": {
+            "noise": 0.03, "reversion": 0.3, "decimals": 2, "physical_min": 4, "physical_max": 45,
+            "excursion": { "delta": 0.9, "duration_min": 25, "period_min": 240, "offset_min": 90 }
+          }
+        },
+        {
+          "key": "ph", "label": "pH", "unit": "", "field": 2,
+          "setpoint": 7.05, "alarm_low": 6.8, "warn_low": 6.9, "warn_high": 7.15, "alarm_high": 7.25,
+          "sim": { "noise": 0.006, "reversion": 0.3, "decimals": 3, "physical_min": 0, "physical_max": 14 }
+        },
+        {
+          "key": "dissolved_oxygen", "label": "Oxygène dissous", "unit": "%", "field": 3,
+          "setpoint": 45, "alarm_low": 20, "warn_low": 30, "warn_high": 60, "alarm_high": 80,
+          "sim": { "noise": 0.8, "reversion": 0.3, "decimals": 1, "physical_min": 0, "physical_max": 100 }
+        },
+        {
+          "key": "pressure", "label": "Pression tête de cuve", "unit": "bar", "field": 4,
+          "setpoint": 0.3, "alarm_low": 0.05, "warn_low": 0.1, "warn_high": 0.45, "alarm_high": 0.5,
+          "sim": { "noise": 0.005, "reversion": 0.3, "decimals": 3, "physical_min": 0, "physical_max": 2 }
+        },
+        {
+          "key": "agitation", "label": "Agitation", "unit": "rpm", "field": 5,
+          "setpoint": 110, "alarm_low": 80, "warn_low": 100, "warn_high": 140, "alarm_high": 160,
+          "sim": { "noise": 1.0, "reversion": 0.3, "decimals": 0, "physical_min": 0, "physical_max": 400 }
+        }
+      ]
+    },
+    {
+      "id": "BR-203",
+      "name": "Bioréacteur 203 (1000 L)",
+      "channel_id": 3603594,
+      "batch": {
+        "number": "LOT-2026-1138",
+        "product": "mAb-Y (CHO, fed-batch)",
+        "phase": "Production",
+        "culture_day": 11
+      },
+      "parameters": [
+        {
+          "key": "temperature", "label": "Température", "unit": "°C", "field": 1,
+          "setpoint": 34.0, "alarm_low": 33.0, "warn_low": 33.5, "warn_high": 34.5, "alarm_high": 35.0,
+          "sim": { "noise": 0.03, "reversion": 0.3, "decimals": 2, "physical_min": 4, "physical_max": 45 }
+        },
+        {
+          "key": "ph", "label": "pH", "unit": "", "field": 2,
+          "setpoint": 6.95, "alarm_low": 6.75, "warn_low": 6.85, "warn_high": 7.1, "alarm_high": 7.2,
+          "sim": {
+            "noise": 0.006, "reversion": 0.3, "decimals": 3, "physical_min": 0, "physical_max": 14,
+            "excursion": { "delta": -0.2, "duration_min": 30, "period_min": 0 }
+          }
+        },
+        {
+          "key": "dissolved_oxygen", "label": "Oxygène dissous", "unit": "%", "field": 3,
+          "setpoint": 35, "alarm_low": 20, "warn_low": 30, "warn_high": 60, "alarm_high": 80,
+          "sim": { "noise": 0.8, "reversion": 0.3, "decimals": 1, "physical_min": 0, "physical_max": 100 }
+        },
+        {
+          "key": "pressure", "label": "Pression tête de cuve", "unit": "bar", "field": 4,
+          "setpoint": 0.35, "alarm_low": 0.05, "warn_low": 0.1, "warn_high": 0.45, "alarm_high": 0.5,
+          "sim": { "noise": 0.005, "reversion": 0.3, "decimals": 3, "physical_min": 0, "physical_max": 2 }
+        },
+        {
+          "key": "agitation", "label": "Agitation", "unit": "rpm", "field": 5,
+          "setpoint": 90, "alarm_low": 60, "warn_low": 75, "warn_high": 110, "alarm_high": 130,
+          "sim": { "noise": 1.0, "reversion": 0.3, "decimals": 0, "physical_min": 0, "physical_max": 400 }
+        }
+      ]
+    }
+  ]
+}

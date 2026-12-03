@@ -1,0 +1,13 @@
+# Clés secrètes : ne jamais publier
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Systèmes
+.DS_Store
+Thumbs.db

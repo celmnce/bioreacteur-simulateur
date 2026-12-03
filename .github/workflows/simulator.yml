@@ -1,0 +1,26 @@
+name: Simulateur bioréacteurs
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   
+  workflow_dispatch:         
+
+concurrency:
+  group: simulator
+  cancel-in-progress: false
+
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Envoi d'une mesure par bioréacteur
+        run: python simulator/simulator.py --once --fault-prob 0.02
+        env:
+          THINGSPEAK_WRITE_KEY_BR_201: ${{ secrets.THINGSPEAK_WRITE_KEY_BR_201 }}
+          THINGSPEAK_WRITE_KEY_BR_202: ${{ secrets.THINGSPEAK_WRITE_KEY_BR_202 }}
+          THINGSPEAK_WRITE_KEY_BR_203: ${{ secrets.THINGSPEAK_WRITE_KEY_BR_203 }}
