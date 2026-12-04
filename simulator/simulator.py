@@ -21,7 +21,6 @@ def log(msg: str) -> None:
 
 
 def load_recipe(source: str) -> dict:
-    """Charge la recette depuis un fichier local ou une URL (GitHub Pages)."""
     if re.match(r"https?://", source):
         with urllib.request.urlopen(source, timeout=10) as resp:
             return json.load(resp)
